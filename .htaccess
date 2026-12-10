@@ -1,0 +1,36 @@
+# Keamanan dasar (Apache). Pastikan mod_headers aktif agar header di bawah berlaku.
+Options -Indexes
+
+# File teknis tidak boleh diunduh lewat browser
+<FilesMatch "(?i)\.(sql|bat|md|contoh|log)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(config(\.local)?|lib_fitur|fitur|cron_pengingat)\.php$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "same-origin"
+  </FilesMatch>
+</IfModule>
+
+# Skrip shell tidak boleh diunduh lewat browser
+<FilesMatch "(?i)\.sh$">
+  Require all denied
+</FilesMatch>
+
+# --- HTTPS (aktifkan setelah sertifikat SSL terpasang di hosting/server) ---
+# Hapus tanda # pada baris di bawah untuk memaksa semua akses memakai HTTPS.
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} !=on
+#   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+# <IfModule mod_headers.c>
+#   Header always set Strict-Transport-Security "max-age=31536000"
+# </IfModule>

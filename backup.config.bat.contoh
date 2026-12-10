@@ -1,0 +1,12 @@
+@echo off
+rem Salin file ini menjadi backup.config.bat lalu isi. Jangan dibagikan.
+set XAMPP=C:\xampp
+set DB=dokumen_pengadaan
+set DBUSER=esurat_backup
+set DBPASS=GANTI_PASSWORD_BACKUP
+rem Folder tujuan cadangan (sebaiknya di disk/flashdisk lain, bukan di folder aplikasi)
+set DEST=%USERPROFILE%\Backup-Dokumen
+rem Cadangan yang lebih tua dari N hari dihapus otomatis
+set SIMPAN_HARI=30
+rem Salinan KEDUA ke lokasi lain (disk eksternal, folder jaringan \\SERVER\Backup, atau folder yang disinkronkan OneDrive/Drive). Kosongkan bila tidak dipakai.
+set DEST2=

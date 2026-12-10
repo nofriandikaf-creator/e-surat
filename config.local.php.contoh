@@ -1,0 +1,26 @@
+<?php
+// Salin file ini menjadi config.local.php (di folder yang sama dengan config.php), lalu isi nilainya.
+// File config.local.php tidak boleh diunggah ke GitHub / dibagikan, dan sudah diblokir dari akses browser lewat .htaccess.
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'dokumen_pengadaan');
+define('DB_USER', 'esurat_app');            // user dari buat_user_db.sql
+define('DB_PASS', 'GANTI_PASSWORD_APLIKASI');
+define('NAMA_INSTANSI', 'PT Karya Utama');   // tampil di kop Lembar Disposisi
+define('ALAMAT_INSTANSI', 'Jl. Perintis Kemerdekaan No.5, Makassar');
+define('TELP_INSTANSI', '411 (1524)');          // tampil di kop surat (menu Buat Surat)
+define('EMAIL_INSTANSI', 'ptkaryautama@gmail.com');
+// define('MIGRASI_OTOMATIS', false);       // aktifkan baris ini setelah database lengkap
+// define('ADMIN_LIHAT_RAHASIA', false);
+// define('SESI_MENIT', 30);
+
+// ---- Tanda tangan QR: alamat dasar aplikasi yang dapat dibuka PENERIMA surat (wajib bila diakses lewat IP/localhost) ----
+// define('URL_PUBLIK', 'https://surat.perusahaan.co.id/e-surat');
+// ---- Bila aplikasi berada di belakang proxy/Cloudflare, daftarkan IP proxy agar IP klien dibaca benar ----
+// define('PROXY_TERPERCAYA', ['127.0.0.1']);
+// ---- Notifikasi email (SMTP). Jadwalkan jalankan_pengingat.bat agar antrian terkirim ----
+// define('SMTP_HOST', 'smtp.gmail.com'); define('SMTP_PORT', 587); define('SMTP_AMAN', 'tls');
+// define('SMTP_USER', 'surat@perusahaan.co.id'); define('SMTP_PASS', 'APP_PASSWORD'); define('SMTP_DARI', 'surat@perusahaan.co.id');
+// ---- Notifikasi WhatsApp lewat gateway HTTP (contoh Fonnte) ----
+// define('WA_URL', 'https://api.fonnte.com/send'); define('WA_TOKEN', 'TOKEN_ANDA');
+// ---- OCR PDF hasil scan (butuh ocrmypdf + tesseract bahasa Indonesia terpasang) ----
+// define('OCR_AKTIF', true); define('OCR_PERINTAH', 'ocrmypdf');

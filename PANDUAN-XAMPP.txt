@@ -1,0 +1,12 @@
+PANDUAN MENJALANKAN E-SURAT DI XAMPP
+
+1. Ekstrak zip ini. Salin folder "e-surat" ke C:\xampp\htdocs\
+2. Buka XAMPP Control Panel, klik Start pada Apache dan MySQL.
+3. Buka http://localhost/phpmyadmin , klik tab "Import", pilih file
+   database_mysql.sql dari folder e-surat, lalu klik Import.
+   (Hanya untuk instalasi baru. Jika database lama sudah ada, lewati langkah ini.)
+4. Buka http://localhost/e-surat/login.html
+   Akun awal: superadmin / admin123 (sistem akan meminta ganti password).
+5. Tekan Ctrl+F5 bila tampilan belum berubah.
+
+Kop surat (menu Surat Keluar > Buat Surat) memakai logo.png dan data di config.local.php.
